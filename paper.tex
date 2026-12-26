@@ -1,0 +1,211 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={dIHlHIb},pdftitle={The length gap for binary PIR codes near simplex parameters}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{The length gap for binary PIR codes\\near simplex parameters}
+\author{dIHlHIb}
+\date{}
+\begin{document}
+\maketitle
+\textbf{Abstract.} Kurz and Yaakobi [1] conjectured that the gap between the minimum binary linear private information retrieval (PIR) length and the distance bound tends to infinity when each of $s$ bits has $2^{s-2}$ disjoint recoveries. We prove a gap of order $2^s \log_2(s)/s$, settling Conjecture 23. For $s\ge128$ we give uniform bounds near multiples of the simplex parameter and exact lengths up to $s/2$ requests below each positive multiple. At even offsets in this range we characterize all shortest lists by the zero-sum triples removed. A Lean~4 proof that uses only the core library checks Theorem~1 with explicit constants for every $s\ge128$, and with it Conjecture~23. Theorems~2 and~3 are proved on paper only. The proofs, program and text were produced with heavy use of AI systems and have been reviewed only by AI systems, not by a human expert.
+
+\section*{1   The question}
+Kurz and Yaakobi [1, Definition 1] use the following model. Write $e_i$ for the $i$th unit vector in the binary vector space $F_2^s$. A generator is a list of $n$ columns in that space. For each $i$ there must be $k$ pairwise disjoint sets of positions, each with column sum $e_i$. Choices for different $i$ are independent. This implies full rank for $k>0$. Write $P(s,k)$ for the least such $n$. Repetitions are allowed. A shortest list has no zero column.
+
+Let $N(s,k)$ be the shortest binary linear length of dimension $s$ and minimum distance at least $k$. Every nonzero message sees a one on some information coordinate and therefore in each corresponding recovery set. Hence $P(s,k)\ge N(s,k)$. With $Q=2^s$, summing weights over all messages gives
+
+\[ nQ/2 \ge (Q-1)k. \]
+At $k=Q/4$ this gives $n\ge Q/2$. Taking all columns whose first coordinate is one attains this distance bound. The first coordinate functional is constant one there, and each other nonzero linear functional is balanced.
+
+In this case Kurz and Yaakobi [1, Corollaries 14 and 24] give a gap of at least one for $s\ge4$ and an upper bound $5Q/8-1$ on the length for $s\ge5$. Conjecture 23 on page 10 of [1] states that the gap diverges.
+
+\textbf{Theorem 1.} As $s$ tends to infinity,
+
+\[ P(s,Q/4)-N(s,Q/4) = \Theta(Q \log_2(s)/s). \]
+The upper bound uses recovery sets of size at most two. The converse allows recovery sets of every size.
+
+
+\section*{2   Uniform estimates}
+The simplex list contains every nonzero vector once. In direction $i$ take the singleton $e_i$ and all pairs $\{x,x+e_i\}$ away from zero. This gives $Q/2$ recoveries. For $m$ copies the weight bound is attained at $k=mQ/2$ with length $m(Q-1)$.
+
+Use integers $s\ge128$, $1\le a\le Q/4$ and $k=mQ/2\pm a$. Allow $m\ge1$ on the minus side and $m\ge0$ on the plus side. Define
+
+\[ B=\lceil\log_2(sQ/a)\rceil, \qquad d_* = P(s,k)-2k+m. \]
+The weight bound gives $d_*\ge0$ by integrality. Except at $Q/4$ in Theorem 1, comparisons below are with the baseline $2k-m$, which need not be the optimal distance length.
+
+\textbf{Theorem 2.} For either sign,
+
+\[ d_* \ge aB/(512s). \]
+For the minus sign throughout, and for the plus sign when $a^2\ge Q$,
+
+\[ d_* \le 512aB/s. \]
+For the plus sign when $a^2\le Q$,
+
+\[ P(s,a)/64 \le d_* \le P(s,a). \]
+In particular the minus sign with $m=1$ and $a=Q/4$ gives Theorem 1, since $d_*$ is then the gap plus one and $B=\lceil\log_2(4s)\rceil$.
+
+\textbf{Theorem 3.} For the minus sign with $1\le a\le s/2$,
+
+\[ P(s,mQ/2-a)=m(Q-1)-\lfloor 3a/2\rfloor. \]
+If $a$ is even, the minimizing column lists are exactly those obtained, up to permutation, by removing $a/2$ disjoint triples of positions, each with sum zero, from $m$ simplex copies. Disjointness concerns positions, even across identical copies.
+
+\section*{Proof strategy and prior work}
+The line deletions of [1, Proposition 7], with repetition and one puncture if needed, already give the length upper bound in Theorem 3. For cancellation we follow the argument in the proof of [1, Lemma 13] as used in [1, Proposition 18]. Section 8 proves the version we need.
+
+Goldreich et al. [3] used levels of column multiplicities to count cube edges in two-query decoding. Lember and Riet [4] counted singleton and pair recoveries. Kopparty and Sha [5] related cube projections to influences and tribes.
+
+Our converse controls signed deviations from repeated simplex columns, allowing singleton repairs and arbitrarily large recovery sets. We apply the Kahn, Kalai and Linial influence argument to all signed levels and tune the Ben-Or and Linial tribes construction to each offset. See [2, Chapters 2, 4 and 9] for background.
+
+\section*{3   From recovery sets to edge variation}
+Fix a feasible list without zeros of length $n$. Put $d=n-2k+m\ge0$. For $x\ne0$ let $h(x)$ be its multiplicity minus $m$, and set $h(0)=0$. Write
+
+\[ L=\sum_x |h(x)|, \qquad A=\sum_i |h(e_i)|, \qquad \sum_x h(x)=d\pm2a. \]
+Each direction partitions the cube into unordered pairs $\{x,x+e_i\}$. Let $D_i$ be the sum of $|h(x)-h(x+e_i)|$ over these edges, once per edge. Write $D=\sum_i D_i$ and $B_i=D_i-|h(e_i)|$.
+
+\textbf{Lemma 4.} The following inequalities hold for every $i$,
+
+\[ B_i\le3(d+h(e_i)), \qquad D\le3sd+4A, \qquad (s-4)A\le2L+3sd. \]
+\textbf{Proof.} Let $f=m+h(e_i)$ and write $u,v$ for the numbers of singleton and two-position recoveries among $k$ chosen sets. Then $u\le f$. Every pair uses opposite endpoints of an edge away from zero, so $2v\le n-f-B_i$ by summing twice the smaller multiplicity. Counting positions gives
+
+\[ 3k\le n+2u+v\le n+2f+(n-f-B_i)/2. \]
+Rearranging gives the first inequality, and summing gives the second. For fixed $j$, the edges from $e_i$ to $e_i+e_j$ with $i\ne j$ are distinct and avoid zero. Sum $|h(e_i)|\le |h(e_i+e_j)|+|h(e_i)-h(e_i+e_j)|$ over ordered pairs to obtain $(s-1)A\le2L+\sum_j B_j$. The first inequality now proves the last.
+
+\textbf{Lemma 5.} If $d\le Q/4$, then
+
+\[ L\le20sd, \qquad A\le48d, \qquad D\le5sd, \qquad D_i\le195d. \]
+\textbf{Proof.} The mean $\mu$ of $h$ has $|\mu|\le3/4$. As $h$ is integer valued, $|h(x)-\mu|\ge |h(x)|/4$. For independent uniform $X,Y$, averaging first in $Y$ gives $E|h(X)-h(Y)|\ge L/(4Q)$. Change coordinates of $X$ to those of $Y$ in order. Each intermediate vertex is uniform, and each oriented edge in direction $i$ is traversed with probability $1/(2Q)$. The expected cost at this step is $D_i/Q$. Thus $L\le4D$. Lemma 4 yields $(s-36)L\le12s^2d$. This gives $L\le20sd$ for $s\ge128$, so $A\le43sd/(s-4)\le48d$ and $D\le(3s+192)d\le5sd$. Finally $D_i\le3d+4A$.
+
+
+\textbf{Divergence.} Lemma 5 already proves the limit in Conjecture 23. For a shortest list take the minus sign with $m=1$ and $a=Q/4$. For $d\le Q/4$ we have $L\ge 2a-d\ge Q/4$, so $d\ge Q/(80s)$. The latter bound also holds for $d>Q/4$. Since $d$ is the gap plus one, the gap tends to infinity. Sections 4 and 5 supply the extra logarithmic factor.
+
+\section*{4   A level estimate on the cube}
+For an indicator $f$ define $I_i(f)$ to be the probability of a change under flipping bit $i$. We use the following quantitative form of the low-degree argument in [2]. All expectations are uniform.
+
+\textbf{Lemma 6.} Let $j\ge0$ be an integer. If $64^j I_i(f)\le1$ for every $i$, then
+
+\[ 2(j+1) \operatorname{Var}(f)\le\sum_i I_i(f). \]
+\textbf{Proof.} Write $z_i=(-1)^{x_i}$ for independent uniform signs. Products of signs indexed by subsets $S$ of the coordinates are an orthonormal basis, by cancellation and dimension. Degree refers to the maximum size of a subset with nonzero coefficient. A polynomial $p$ of degree at most $j$ in this basis satisfies the Bonami fourth moment bound
+
+\[ E p^4 \le 9^j (E p^2)^2. \]
+Indeed constants satisfy it. For $j>0$ split off the last sign as $p=u+z_s v$ with degrees at most $j,j-1$. Set $U=E u^2$ and $V=E v^2$. By induction on the number of signs and Cauchy-Schwarz,
+
+\[ E p^4=E u^4+6E(u^2 v^2)+E v^4 \]
+\[ \le 9^j (U^2+2UV+V^2/9)\le 9^j(U+V)^2. \]
+For each $i$ put $g(x)=(f(x)-f(x+e_i))/2$ and take its projection $p$ to degrees at most $j$. Then $E p^2=E(gp)$. The support of $g$ has density $I=I_i(f)$ and there $|g|=1/2$. Two applications of Cauchy-Schwarz give
+
+\[ (E p^2)^4 \le I^3 E p^4/16 \le I^3 9^j(E p^2)^2/16. \]
+Consequently $E p^2\le I/(4(j+1))$, including the zero case, since $(j+1)^2 9^j\le64^j$ and $64^j I\le1$.
+
+The coefficients of $g$ are those of $f$ on subsets containing $i$ and zero elsewhere. Summing the low-degree estimate over $i$ counts every nonconstant coefficient of degree at most $j$ at least once, with its square. The remaining squared coefficients have sum at most $\sum_i I_i(f)/(4(j+1))$, since summing $E g^2=I/4$ counts each of them at least $j+1$ times. Adding the bounds gives the claim.
+
+
+\section*{5   The lower bound and a support estimate}
+Use the positive and negative level indicators $1_{h\ge b}$ and $1_{h\le-b}$ for integers $1\le b\le L$. For any two vertices the number of these indicators separating them is the absolute difference of their $h$ values. Denote this indexed family by $\mathcal{F}$. For $d\le Q/4$ the argument in Lemma 5 yields
+
+\[ \sum_{f\in\mathcal{F}}\operatorname{Var}(f)=E|h(X)-h(Y)|/2\ge L/(8Q). \]
+Each indicator contributes twice its variance to the probability of separating $X$ and $Y$. For each $i$, the sum of the influences is $2D_i/Q\le390d/Q$. Therefore whenever $j\ge0$ is integral and $512d\times64^j\le Q$, summing Lemma 6 gives
+
+\[ (j+1)L \le 8D \le 40sd. \qquad (1) \]
+This passage through all levels avoids assuming the columns are distinct or their support has a positive limiting density.
+
+\textbf{Proof of the lower bound in Theorem 2.} Suppose $d<aB/(512s)$. Since $9\le B\le2s$, we have $d<a$, hence $L\ge|d\pm2a|\ge a$ and $d<Q/4$. The ceiling convention gives
+
+\[ 512d/Q < Ba/(sQ)\le 2B\times 2^{-B}\le 2^{-B/2}. \]
+The last inequality follows by squaring at $B=9$ and induction, since $(1+1/B)^2<2$. Take $j=\lfloor B/12\rfloor$. Then (1) applies, giving $aB/12<40sd$, a contradiction.
+
+\textbf{Lemma 7.} For $L>0$ one has $D\ge L(s-\log_2 L)$.
+
+\textbf{Proof.} A set of $z$ cube vertices spans at most $z\log_2(z)/2$ edges. For induction split it at a coordinate into sizes $u\le v$. At most $u$ edges cross. Doubling the induction bound and exponentiating to base two reduces the claim to
+
+\[ u^u v^v 4^u\le (u+v)^{u+v}, \]
+with zero powers interpreted as one. When $u>0$, $(1+v/u)^u\ge2^u$ and $(1+u/v)^v\ge2^u$ by the arithmetic-geometric mean inequality on $u$ twos and $v-u$ ones. This proves the induction from dimension zero. Hence a set of size $z>0$ has boundary at least $z(s-\log_2 z)$. Sum over the nonempty levels. Their sizes sum to $L$ and none exceeds $L$.
+
+
+\section*{6   Constructions with small directional losses}
+First suppose $B<s/64$. Write $p=2a/Q\le1/2$. Choose a dyadic number $u=2^{-w}$ with
+
+\[ 8pB/s \le u < 16pB/s. \]
+We have $1\le w\le B$, since $u<p/4$ and $2^{-B}\le p/(2s)$. Split off $M=\lfloor s/w\rfloor$ disjoint blocks of $w$ coordinates. Let $T_b$ consist of the vectors having an all-one block among the first $b$ blocks. Its density is $p_b=1-(1-u)^b$, with increments at most $u$. Since $M\ge s/(2B)$ we have $Mu\ge4p$, so
+
+\[ p_M\ge Mu/(1+Mu)\ge 4p/3>p+u. \]
+Here $(1-u)^{-M}\ge1+Mu$ by the binomial theorem. In any direction the boundary of $T_b$ has at most $Qu$ edges. If the coordinate lies in a selected block, all other bits of that block must be one to cross, and no other selected block can be all ones. Coordinates outside the selected blocks have zero boundary.
+
+\textbf{Minus sign.} Choose the last $b$ with $p_b\le p-u$, so $p_b>p-2u$. Remove $T_b$ from one simplex copy. It avoids zero. In each direction the number of cube edges meeting it equals half its size plus half its boundary, at most $Q(p_b+u)/2\le a$. Count the origin edge as the singleton repair. This leaves at least $k$ repairs in every direction.
+
+\textbf{Plus sign.} Choose the first $b$ with $p_b\ge p+u$, so $p_b<p+2u$. Append $T_b$ to the $m$ copies. It supplies at least $Q(p_b-u)/2\ge a$ internal pairs per direction, by subtracting boundary from size before halving.
+
+In both cases $d_*\le Q|p_b-p|<2Qu<64aB/s$. All used sets have size at most two.
+
+\textbf{Larger B.} If $B\ge s/64$, the unmodified copies suffice on the minus side, with excess $2a$. On the plus side with $a^2\ge Q$, split the information coordinates into two parts whose dimensions differ by at most one. On each part of dimension $r$ repeat the smaller simplex list $\lceil a/2^{r-1}\rceil$ times. This costs at most $2a+2^r\le4a$ per part and supplies the extra $a$ recoveries. Thus $d_*\le8a\le512aB/s$ as required.
+
+\textbf{Finite example.} The thresholds above favor a uniform proof over small constants. At $s=128$ and $k=Q/4$, take twenty disjoint blocks of five bits and keep the nonzero vectors with no all-one block. This gives $31^{20}\times 2^{28}-1$ columns. For a coordinate in a block, the other four bits must avoid just the all-one pattern for both endpoints to survive. Counting the origin edge as a singleton gives $15\times 31^{19}\times 2^{28}$ recoveries, more than $Q/4$. A coordinate outside the blocks gives $31^{20}\times 2^{27}$ recoveries.
+
+
+\section*{7   Exact lengths and equality}
+Take $k=mQ/2-a$, with $1\le a\le s/2$. Deleting three positions of sum zero costs at most two recoveries in each direction. Indeed, if three disjoint sets are touched, combine their remainders. Their total sum is still $e_i$, so their union is a recovery set. If fewer are touched, simply discard those sets.
+
+Remove $\lfloor a/2\rfloor$ triples using disjoint pairs of coordinates. For a pair $i,j$ use the columns $e_i,e_j,e_i+e_j$ from one copy. If $a$ is odd remove one more position. The resulting length is $m(Q-1)-\lfloor 3a/2\rfloor$. In particular every shortest list has $d\le\lceil a/2\rceil\le(s+2)/4$.
+
+\textbf{Small support.} For such a list Lemma 5 gives $L\le 6s^2\le 2^{s/6}$. The second inequality follows at $s=128$ and continues by induction, since $(129/128)^{12}<2$. Here $L\ge2a-d>0$. Lemmas 4 and 7 give
+
+\[ (5s/6-4)L\le 3sd\le 3s(s+2)/4, \]
+so $L<s$. The support of $h$ spans a space of dimension at most $L$. Some unit vector $e_i$ is outside that span. Thus $h(e_i)=0$ and no edge in that direction has both endpoints in the support. In particular
+
+\[ 2a-d \le L = B_i \le 3d. \]
+This gives $d\ge\lceil a/2\rceil$, proving the length formula.
+
+\textbf{Necessity at even offsets.} For even $a$, $d=a/2$, so $L=3d$ and $\sum_x h(x)=-3d$. All deviations are nonpositive. The missing multiset relative to $m$ simplex copies has $3d$ elements, none equal to $e_i$. Lemma 4 is tight in this direction. Its counting proof forces every singleton, every possible pair up to the smaller endpoint multiplicity, and all remaining positions in triples. Indeed equality forces $u=f$, $2v=n-f-B_i$ and no slack in the size count.
+
+For each missing column $x$ of multiplicity $t$ in the missing multiset, the opposite endpoint $x+e_i$ still occurs $m$ times, since no edge joins two support points. Exactly $m-t$ pairs are used there, leaving $t$ copies of $x+e_i$. Edges without deficits leave nothing. The recovery triples sum to $e_i$, so translating back gives a partition of the missing multiset into zero-sum triples. Conversely any such deletion works by the first paragraph, proving Theorem 3.
+
+
+\section*{8   Small positive offsets}
+For $k=mQ/2+a$ and $a^2\le Q$, appending an optimal $a$-PIR list gives $d_*\le P(s,a)-2a$. For the converse we describe explicitly the cancellation used in [1].
+
+For a fixed direction, deleting a singleton $e_i$ costs at most one recovery. Deleting a pair summing to $e_i$ also costs at most one. If two different sets meet the pair, the union of their remainders sums to $e_i$. Thus removing a full simplex copy costs at most $Q/2$ recoveries, by using its singleton and pair partition separately in each direction.
+
+Start with an optimal list and add the missing columns needed to have at least $m$ copies of each nonzero vector. Remove $m$ full simplex copies. What remains has multiplicities $\max(h(x),0)$ and permits $a$ recoveries. In particular $L\ge P(s,a)$.
+
+If $d=d_*<P(s,a)/64$, then $d<sa/64$ by repetition of a basis. Hence $d<Q/4$ and by Lemma 5,
+
+\[ L\le 20sd \le s^2\times 2^{s/2}\le 2^{3s/4}. \]
+The last comparison follows from $6s^2\le2^{s/6}$ above. Lemmas 5 and 7 now imply $sL/4\le5sd$, contradicting $L\ge P(s,a)$. This completes Theorem 2.
+
+\section*{9   Limits and verification}
+The estimates leave the leading constant in Theorem 1 open. For small positive offsets they still involve $P(s,a)$. The model concerns binary linear codes with repeated requests for one information bit. We make no optimality claim for nonlinear encoders, mixed requests or repair of all stored symbols.
+
+The construction in Theorem 1 uses at most two stored bits per recovery. The total length grows exponentially in $s$. The counts describe storage and recoveries. They do not establish protocol privacy or measure system performance.
+
+\textbf{Formal proof.} The directory \texttt{lean} contains a proof of Theorem~1 in Lean~4.19.0. It uses only the core library and contains no \texttt{sorry}, no \texttt{native\_decide} and no added axioms. For every $s\ge128$, with $Q=2^s$ and $b$ defined by $4s\le 2^b<8s$, it proves
+\[ N(s,Q/4)=Q/2,\qquad Qb\le 2048\,s\,(g+1)\le 2^{18}\,Qb,\qquad g=P(s,Q/4)-N(s,Q/4). \]
+The right-hand inequality is $s(g+1)\le128\,Qb$ multiplied by $2048$.
+Here $P$ and $N$ are defined as least lengths, directly from the model of Section~1. The file also derives the limit in Conjecture~23. The lower bound is proved for every $s\ge2$.
+
+The formal lower bound takes a shorter route that is specific to $m=1$ and $a=Q/4$, avoiding Lemmas~5 and~7. Let $n$ be the length of a list, put $d=n-Q/2+1$, let $f_i$ be the multiplicity of $e_i$, and for $l\ge1$ let $A_l$ be the set of nonzero vectors that occur at least $l$ times. Write $c_i(A)$ for the number of vectors whose membership in $A$ changes when bit~$i$ is flipped.
+\begin{itemize}
+\item Counting the $k$ recovery sets of direction~$i$ by size, as in Lemma~4, gives $\sum_l c_i(A_l)\le 6(d-1)+8f_i$.
+\item Counting the weights of the messages with $u_i=0$ gives $f_i\le d$.
+\item Lemma~6 applies to every $A_l$ whenever $14d\cdot64^j\le Q$. If $|A_1|\le 3Q/4$, then $\sum_l|A_l|\ge Q/2-1$ yields $(j+1)Q\le112sd$. If $|A_1|>3Q/4$, then $d>Q/4$ directly.
+\item Taking $j=\lfloor b/12\rfloor$ gives the constant $2048$.
+\end{itemize}
+The formal upper bound uses blocks of width $w$, the largest $w$ with $w2^w\le s$. The number of blocks $M$ is the last one with $W^M(W+2)\le2(W-1)^MW$, where $W=2^w$. This inequality is sufficient for every direction to keep $Q/4$ untouched edges, but it is not necessary. This is a different tuning from Section~6, with the same constant~$128$.
+
+The program checks small multisets and selected block constructions. The proofs do not depend on computation. The proofs, program and text were produced with heavy use of AI systems. Independent AI reviews re-derived the proofs and checked the computations. No human expert or journal has reviewed this work.
+
+\section*{References}
+\noindent [1] S. Kurz and E. Yaakobi. PIR Codes with Short Block Length. arXiv:2001.03433v1, 2020. Numbering and pages refer to this version.
+
+[2] R. O'Donnell. Analysis of Boolean Functions. Cambridge University Press, 2014. Revised online edition, arXiv:2105.10386, 2021.
+
+[3] O. Goldreich, H. Karloff, L. J. Schulman and L. Trevisan. Lower Bounds for Linear Locally Decodable Codes and Private Information Retrieval. ECCC TR01-080, 2001, revised 2002.
+
+[4] J. Lember and A.-E. Riet. Equal Requests are Asymptotically Hardest for Data Recovery. arXiv:2405.02107, 2024. See Lemmas 3.4 and 3.5.
+
+[5] S. Kopparty and H. Sha. Small Shadow Partitions. arXiv:2410.22040, 2024. See Lemmas 5.3 and 5.5 and Corollary 5.7.
+
+\end{document}
